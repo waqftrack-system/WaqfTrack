@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Monitoring Dashboard - WaqfTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Waqf Projects</a>
+        <a href="contribution.html">Contribute</a>
+        <a href="history.html">Contribution History</a>
+        <a href="dashboard.html">Monitoring Dashboard</a>
+    </nav>
+
+    <h1>Waqf Monitoring Dashboard</h1>
+
+    <p>
+        Monitor waqf contributions, fund utilisation
+        and project funding progress.
+    </p>
+
+    <p><strong>Academic prototype: All financial data is simulated.</strong></p>
+
+    <h2>Financial Overview</h2>
+
+    <h3>Total Waqf Contributions</h3>
+    <p id="totalContributions">RM0.00</p>
+
+    <h3>Total Funds Utilised</h3>
+    <p id="totalUtilised">RM0.00</p>
+
+    <h3>Remaining Funds</h3>
+    <p id="remainingFunds">RM0.00</p>
+
+    <hr>
+
+    <h2>Project Monitoring</h2>
+
+    <div id="projectMonitoring"></div>
+
+   <script type="module">
+
+import { db } from "./firebase-config.js";
+
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// Simulated project data
+const projects = [
+    {
+        id: "education",
+        name: "Waqf Education Fund",
+        target: 50000,
+        collected: 20000,
+        utilised: 8000
+    },
+    {
+        id: "healthcare",
+        name: "Waqf Healthcare Fund",
+        target: 80000,
+        collected: 35000,
+        utilised: 12000
+    },
+    {
+        id: "mosque",
+        name: "Waqf Mosque Development",
+        target: 100000,
+        collected: 60000,
+        utilised: 30000
+    }
+];
+
+// Format currency
+function formatMoney(amount) {
+    return "RM" + amount.toLocaleString("en-MY", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+// Update Monitoring Dashboard
+async function updateDashboard() {
+
+    try {
+
+        // Read contributions from Firebase
+        const snapshot = await getDocs(
+            collection(db, "contributions")
+        );
+
+        // Add Firebase contributions to projects
+        snapshot.forEach(function(document) {
+
+            const contribution = document.data();
+
+            const project = projects.find(function(item) {
+                return item.id === contribution.project;
+            });
+
+            if (project) {
+                project.collected += Number(contribution.amount);
+            }
+
+        });
+
+        // Calculate financial overview
+        let totalCollected = 0;
+        let totalUtilised = 0;
+
+        projects.forEach(function(project) {
+            totalCollected += project.collected;
+            totalUtilised += project.utilised;
+        });
+
+        const remainingFunds =
+            totalCollected - totalUtilised;
+
+        // Display financial overview
+        document.getElementById("totalContributions").textContent =
+            formatMoney(totalCollected);
+
+        document.getElementById("totalUtilised").textContent =
+            formatMoney(totalUtilised);
+
+        document.getElementById("remainingFunds").textContent =
+            formatMoney(remainingFunds);
+
+        // Display project monitoring
+        const monitoring =
+            document.getElementById("projectMonitoring");
+
+        monitoring.innerHTML = "";
+
+        projects.forEach(function(project) {
+
+            const progress =
+                (project.collected / project.target) * 100;
+
+            const remaining =
+                project.collected - project.utilised;
+
+            const section = document.createElement("div");
+
+            section.style.marginBottom = "30px";
+
+            // Project name
+            const heading = document.createElement("h3");
+            heading.textContent = project.name;
+
+            // Total collected
+            const collected = document.createElement("p");
+            collected.textContent =
+                "Total Collected: " +
+                formatMoney(project.collected);
+
+            // Funds utilised
+            const utilised = document.createElement("p");
+            utilised.textContent =
+                "Funds Utilised: " +
+                formatMoney(project.utilised);
+
+            // Remaining balance
+            const balance = document.createElement("p");
+            balance.textContent =
+                "Remaining Balance: " +
+                formatMoney(remaining);
+
+            // Funding progress
+            const progressText = document.createElement("p");
+            progressText.textContent =
+                "Funding Progress: " +
+                progress.toFixed(2) + "%";
+
+            // Progress bar
+            const progressBar =
+                document.createElement("progress");
+
+            progressBar.value = Math.min(progress, 100);
+            progressBar.max = 100;
+
+            // Add elements to section
+            section.appendChild(heading);
+            section.appendChild(collected);
+            section.appendChild(utilised);
+            section.appendChild(balance);
+            section.appendChild(progressText);
+            section.appendChild(progressBar);
+
+            monitoring.appendChild(section);
+
+        });
+
+    } catch (error) {
+
+        console.error("Error loading dashboard:", error);
+
+        alert("Unable to load Monitoring Dashboard from Firebase.");
+
+    }
+
+}
+
+// Run when dashboard opens
+updateDashboard();
+
+</script>
+
+</body>
+
+</html>

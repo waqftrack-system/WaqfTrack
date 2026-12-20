@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Waqf Projects - WaqfTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Waqf Projects</a>
+        <a href="contribution.html">Contribute</a>
+        <a href="history.html">Contribution History</a>
+        <a href="dashboard.html">Monitoring Dashboard</a>
+    </nav>
+
+    <h1>Available Waqf Projects</h1>
+
+    <p>
+        Explore our waqf projects and contribute
+        towards community development.
+    </p>
+
+    <h2>Waqf Education Fund</h2>
+
+    <p>
+        This project supports educational facilities
+        and learning resources.
+    </p>
+
+    <p>Funding Target: RM50,000</p>
+    <p id="educationCollected">Total Collected: RM20,000</p>
+    <p id="educationProgress">Funding Progress: 40%</p>
+    <progress id="educationBar" value="40" max="100"></progress>
+
+    <hr>
+
+    <h2>Waqf Healthcare Fund</h2>
+
+    <p>
+        This project supports healthcare facilities
+        and medical equipment.
+    </p>
+
+    <p>Funding Target: RM80,000</p>
+    <p id="healthcareCollected">Total Collected: RM35,000</p>
+    <p id="healthcareProgress">Funding Progress: 43.75%</p>
+    <progress id="healthcareBar" value="43.75" max="100"></progress>
+
+    <hr>
+
+    <h2>Waqf Mosque Development</h2>
+
+    <p>
+        This project supports mosque development
+        and community facilities.
+    </p>
+
+    <p>Funding Target: RM100,000</p>
+
+<p id="mosqueCollected">Total Collected: RM60,000</p>
+
+<p id="mosqueProgress">Funding Progress: 60%</p>
+
+<progress id="mosqueBar" value="60" max="100"></progress>
+   
+   
+    
+
+<script type="module">
+
+import { db } from "./firebase-config.js";
+
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// Update Waqf Projects using Firebase
+async function updateProjects() {
+
+    try {
+
+        // Read contributions from Firebase
+        const snapshot = await getDocs(
+            collection(db, "contributions")
+        );
+
+        // Initial funding amounts
+        let educationTotal = 20000;
+        let healthcareTotal = 35000;
+        let mosqueTotal = 60000;
+
+        // Add contributions from Firebase
+        snapshot.forEach(function(document) {
+
+            const contribution = document.data();
+
+            const amount = Number(contribution.amount);
+
+            if (contribution.project === "education") {
+                educationTotal += amount;
+            }
+
+            if (contribution.project === "healthcare") {
+                healthcareTotal += amount;
+            }
+
+            if (contribution.project === "mosque") {
+                mosqueTotal += amount;
+            }
+
+        });
+
+        // Calculate funding percentages
+        const educationPercentage =
+            (educationTotal / 50000) * 100;
+
+        const healthcarePercentage =
+            (healthcareTotal / 80000) * 100;
+
+        const mosquePercentage =
+            (mosqueTotal / 100000) * 100;
+
+
+        // Update Education Fund
+        document.getElementById("educationCollected").textContent =
+            "Total Collected: RM" +
+            educationTotal.toLocaleString("en-MY");
+
+        document.getElementById("educationProgress").textContent =
+            "Funding Progress: " +
+            educationPercentage.toFixed(2) + "%";
+
+        document.getElementById("educationBar").value =
+            Math.min(educationPercentage, 100);
+
+
+        // Update Healthcare Fund
+        document.getElementById("healthcareCollected").textContent =
+            "Total Collected: RM" +
+            healthcareTotal.toLocaleString("en-MY");
+
+        document.getElementById("healthcareProgress").textContent =
+            "Funding Progress: " +
+            healthcarePercentage.toFixed(2) + "%";
+
+        document.getElementById("healthcareBar").value =
+            Math.min(healthcarePercentage, 100);
+
+
+        // Update Mosque Development
+        document.getElementById("mosqueCollected").textContent =
+            "Total Collected: RM" +
+            mosqueTotal.toLocaleString("en-MY");
+
+        document.getElementById("mosqueProgress").textContent =
+            "Funding Progress: " +
+            mosquePercentage.toFixed(2) + "%";
+
+        document.getElementById("mosqueBar").value =
+            Math.min(mosquePercentage, 100);
+
+    } catch (error) {
+
+        console.error("Error loading projects:", error);
+
+        alert("Unable to load project contributions from Firebase.");
+
+    }
+
+}
+
+// Run when the page opens
+updateProjects();
+
+</script>
+</body>
+
+</html>

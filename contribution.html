@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Waqf Contribution - WaqfTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Waqf Projects</a>
+        <a href="contribution.html">Contribute</a>
+        <a href="history.html">Contribution History</a>
+        <a href="dashboard.html">Monitoring Dashboard</a>
+    </nav>
+
+    <h1>Make a Waqf Contribution</h1>
+
+    <p>
+        Support community development through
+        our digital waqf contribution platform.
+    </p>
+
+    <h2>Contribution Form</h2>
+
+    <form id="contributionForm">
+
+        <label for="name">Contributor Name:</label>
+        <br>
+        <input type="text" id="name" required>
+
+        <br><br>
+
+        <label for="email">Email Address:</label>
+        <br>
+        <input type="email" id="email" required>
+
+        <br><br>
+
+        <label for="project">Select Waqf Project:</label>
+        <br>
+
+        <select id="project" required>
+            <option value="">Choose a Project</option>
+            <option value="education">Waqf Education Fund</option>
+            <option value="healthcare">Waqf Healthcare Fund</option>
+            <option value="mosque">Waqf Mosque Development</option>
+        </select>
+
+        <br><br>
+
+        <label for="amount">Contribution Amount (RM):</label>
+        <br>
+        <input type="number" id="amount"
+               min="1" step="0.01" required>
+
+        <br><br>
+
+        <button type="submit">
+            Confirm Simulated Contribution
+        </button>
+
+    </form>
+
+    <p>
+        Note: This is an academic prototype.
+        No real financial transaction will take place.
+    </p>
+
+   <script type="module" src="script.js"></script>
+</body>
+
+</html>
