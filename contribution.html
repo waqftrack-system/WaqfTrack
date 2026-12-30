@@ -5,74 +5,321 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Waqf Contribution - WaqfTrack</title>
+    <title>Contribute | WaqfTrack</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="contribution-page">
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html">Waqf Projects</a>
-        <a href="contribution.html">Contribute</a>
-        <a href="history.html">Contribution History</a>
-        <a href="dashboard.html">Monitoring Dashboard</a>
+<header class="main-header">
+    <nav class="premium-nav">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            WaqfTrack
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="history.html">History</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <a href="contribution.html" class="nav-button">
+            Contribute Now
+        </a>
+
     </nav>
+</header>
 
-    <h1>Make a Waqf Contribution</h1>
+<main>
 
-    <p>
-        Support community development through
-        our digital waqf contribution platform.
-    </p>
+<section class="contribution-hero">
 
-    <h2>Contribution Form</h2>
+    <span class="section-label">
+        GIVE WITH PURPOSE
+    </span>
 
-    <form id="contributionForm">
-
-        <label for="name">Contributor Name:</label>
-        <br>
-        <input type="text" id="name" required>
-
-        <br><br>
-
-        <label for="email">Email Address:</label>
-        <br>
-        <input type="email" id="email" required>
-
-        <br><br>
-
-        <label for="project">Select Waqf Project:</label>
-        <br>
-
-        <select id="project" required>
-            <option value="">Choose a Project</option>
-            <option value="education">Waqf Education Fund</option>
-            <option value="healthcare">Waqf Healthcare Fund</option>
-            <option value="mosque">Waqf Mosque Development</option>
-        </select>
-
-        <br><br>
-
-        <label for="amount">Contribution Amount (RM):</label>
-        <br>
-        <input type="number" id="amount"
-               min="1" step="0.01" required>
-
-        <br><br>
-
-        <button type="submit">
-            Confirm Simulated Contribution
-        </button>
-
-    </form>
+    <h1>
+        Your Contribution.
+        <span>Their Tomorrow.</span>
+    </h1>
 
     <p>
-        Note: This is an academic prototype.
-        No real financial transaction will take place.
+        Experience a simple and transparent
+        digital waqf contribution process.
+        Support meaningful community initiatives
+        through our academic simulation platform.
     </p>
 
-   <script type="module" src="script.js"></script>
+</section>
+
+<section class="contribution-container">
+
+    <div class="contribution-layout">
+
+        <div class="contribution-main">
+
+            <div class="form-heading">
+
+                <span class="section-label">
+                    DIGITAL WAQF CONTRIBUTION
+                </span>
+
+                <h2>Make Your Contribution</h2>
+
+                <p>
+                    Complete the form below to experience
+                    the digital waqf contribution process.
+                </p>
+
+            </div>
+
+            <form id="contributionForm">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Contributor Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="project">
+                        Select Waqf Project
+                    </label>
+
+                    <select id="project" required>
+
+                        <option value="">
+                            Choose a Project
+                        </option>
+
+                        <option value="education">
+                            Waqf Education Fund
+                        </option>
+
+                        <option value="healthcare">
+                            Waqf Healthcare Fund
+                        </option>
+
+                        <option value="mosque">
+                            Waqf Mosque Development
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Choose Contribution Amount
+                    </label>
+
+                    <div class="amount-options">
+
+                        <button
+                            type="button"
+                            class="amount-btn"
+                            data-amount="10">
+                            RM10
+                        </button>
+
+                        <button
+                            type="button"
+                            class="amount-btn"
+                            data-amount="50">
+                            RM50
+                        </button>
+
+                        <button
+                            type="button"
+                            class="amount-btn"
+                            data-amount="100">
+                            RM100
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="amount">
+                        Contribution Amount (RM)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        min="1"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required
+                    >
+
+                </div>
+
+                <div class="contribution-notice">
+
+                    <strong>Academic Simulation</strong>
+
+                    <p>
+                        This is a digital prototype.
+                        No real payment or financial
+                        transaction will take place.
+                    </p>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-contribution">
+
+                    Confirm Simulated Contribution →
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <aside class="contribution-sidebar">
+
+            <div class="impact-card">
+
+                <span class="impact-icon">✦</span>
+
+                <h2>Every Contribution Matters</h2>
+
+                <p>
+                    Waqf supports long-term community
+                    development through meaningful
+                    and sustainable initiatives.
+                </p>
+
+                <div class="impact-divider"></div>
+
+                <div class="impact-item">
+                    <span>📚</span>
+                    <div>
+                        <h3>Education</h3>
+                        <p>Supporting learning opportunities.</p>
+                    </div>
+                </div>
+
+                <div class="impact-item">
+                    <span>🏥</span>
+                    <div>
+                        <h3>Healthcare</h3>
+                        <p>Improving community healthcare.</p>
+                    </div>
+                </div>
+
+                <div class="impact-item">
+                    <span>🕌</span>
+                    <div>
+                        <h3>Community</h3>
+                        <p>Supporting mosque development.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="trust-card">
+
+                <h3>Transparent Waqf Monitoring</h3>
+
+                <p>
+                    Explore simulated contribution records
+                    and funding information through
+                    our monitoring dashboard.
+                </p>
+
+                <a href="dashboard.html">
+                    Explore Dashboard →
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="premium-footer">
+
+    <h3>✦ WaqfTrack</h3>
+
+    <p>
+        Digital Waqf Contribution and Monitoring System
+    </p>
+
+    <p>
+        Developed as an academic FinTech prototype.
+    </p>
+
+</footer>
+
+<script>
+document.querySelectorAll(".amount-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const amount = this.dataset.amount;
+
+        document.getElementById("amount").value = amount;
+
+        document.querySelectorAll(".amount-btn").forEach(btn => {
+            btn.classList.remove("selected");
+        });
+
+        this.classList.add("selected");
+
+    });
+
+});
+
+document.getElementById("amount").addEventListener("input", function() {
+
+    document.querySelectorAll(".amount-btn").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.amount === this.value);
+    });
+
+});
+</script>
+
+<script type="module" src="script.js"></script>
+
 </body>
-
 </html>

@@ -10,41 +10,204 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="dashboard-page">
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html">Waqf Projects</a>
-        <a href="contribution.html">Contribute</a>
-        <a href="history.html">Contribution History</a>
-        <a href="dashboard.html">Monitoring Dashboard</a>
+<header class="main-header">
+    <nav class="premium-nav">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            WaqfTrack
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="history.html">History</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <a href="contribution.html" class="nav-button">
+            Contribute Now
+        </a>
+
     </nav>
+</header>
 
-    <h1>Waqf Monitoring Dashboard</h1>
+<main>
+
+<section class="dashboard-hero">
+
+    <span class="section-label">
+        DIGITAL WAQF TRANSPARENCY
+    </span>
+
+    <h1>
+        Every Contribution.
+        <span>Every Impact.</span>
+    </h1>
 
     <p>
-        Monitor waqf contributions, fund utilisation
-        and project funding progress.
+        Explore simulated waqf funding information,
+        monitor project progress and understand
+        how contributions support community development.
     </p>
 
-    <p><strong>Academic prototype: All financial data is simulated.</strong></p>
+    <div class="dashboard-status">
+        <span class="status-dot"></span>
+        Academic Prototype | Simulated Financial Data
+    </div>
 
-    <h2>Financial Overview</h2>
+</section>
 
-    <h3>Total Waqf Contributions</h3>
-    <p id="totalContributions">RM0.00</p>
+<section class="dashboard-container">
 
-    <h3>Total Funds Utilised</h3>
-    <p id="totalUtilised">RM0.00</p>
+    <div class="dashboard-heading">
 
-    <h3>Remaining Funds</h3>
-    <p id="remainingFunds">RM0.00</p>
+        <div>
+            <span class="section-label">
+                FINANCIAL OVERVIEW
+            </span>
 
-    <hr>
+            <h2>Waqf Financial Dashboard</h2>
 
-    <h2>Project Monitoring</h2>
+            <p>
+                A clear overview of simulated
+                waqf fund collection and utilisation.
+            </p>
+        </div>
 
-    <div id="projectMonitoring"></div>
+        <span class="dashboard-badge">
+            FINANCIAL MONITORING
+        </span>
+
+    </div>
+
+    <div class="dashboard-stats">
+        <article class="stat-card collected-card">
+
+            <div class="stat-icon">💰</div>
+
+            <span class="stat-label">
+                TOTAL WAQF CONTRIBUTIONS
+            </span>
+
+            <h3 id="totalContributions">RM0.00</h3>
+
+            <p>
+                Total simulated funds collected
+                across all waqf projects.
+            </p>
+
+        </article>
+
+        <article class="stat-card utilised-card">
+
+            <div class="stat-icon">📊</div>
+
+            <span class="stat-label">
+                TOTAL FUNDS UTILISED
+            </span>
+
+            <h3 id="totalUtilised">RM0.00</h3>
+
+            <p>
+                Simulated funds allocated
+                towards project development.
+            </p>
+
+        </article>
+
+        <article class="stat-card balance-card">
+
+            <div class="stat-icon">🌿</div>
+
+            <span class="stat-label">
+                REMAINING FUNDS
+            </span>
+
+            <h3 id="remainingFunds">RM0.00</h3>
+
+            <p>
+                Simulated funds remaining
+                after utilisation.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="monitoring-container">
+
+    <div class="monitoring-heading">
+
+        <span class="section-label">
+            PROJECT PERFORMANCE
+        </span>
+
+        <h2>Project Funding Monitoring</h2>
+
+        <p>
+            Follow the simulated funding progress
+            of education, healthcare and mosque
+            development initiatives.
+        </p>
+
+    </div>
+
+    <div id="projectMonitoring" class="monitoring-grid">
+
+        <p>Loading project monitoring data...</p>
+
+    </div>
+
+</section>
+
+<section class="dashboard-info">
+
+    <div class="dashboard-info-content">
+
+        <span class="section-label">
+            TRANSPARENT DIGITAL WAQF
+        </span>
+
+        <h2>
+            Building Trust Through
+            Better Monitoring
+        </h2>
+
+        <p>
+            WaqfTrack demonstrates how digital
+            technology can support transparent
+            contribution tracking and fund monitoring.
+        </p>
+
+        <a href="projects.html" class="dashboard-cta-btn">
+            Explore Waqf Projects →
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="premium-footer">
+
+    <h3>✦ WaqfTrack</h3>
+
+    <p>
+        Digital Waqf Contribution and Monitoring System
+    </p>
+
+    <p>
+        Academic prototype. All financial
+        information is simulated.
+    </p>
+
+</footer>
 
    <script type="module">
 

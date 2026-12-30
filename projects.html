@@ -9,65 +9,222 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="projects-page">
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html">Waqf Projects</a>
-        <a href="contribution.html">Contribute</a>
-        <a href="history.html">Contribution History</a>
-        <a href="dashboard.html">Monitoring Dashboard</a>
+<header class="main-header">
+    <nav class="premium-nav">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            WaqfTrack
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="history.html">History</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <a href="contribution.html" class="nav-button">
+            Contribute Now
+        </a>
     </nav>
+</header>
 
-    <h1>Available Waqf Projects</h1>
+<main>
 
-    <p>
-        Explore our waqf projects and contribute
-        towards community development.
-    </p>
+<section class="projects-hero">
+    <span class="section-label">EXPLORE OUR INITIATIVES</span>
 
-    <h2>Waqf Education Fund</h2>
-
-    <p>
-        This project supports educational facilities
-        and learning resources.
-    </p>
-
-    <p>Funding Target: RM50,000</p>
-    <p id="educationCollected">Total Collected: RM20,000</p>
-    <p id="educationProgress">Funding Progress: 40%</p>
-    <progress id="educationBar" value="40" max="100"></progress>
-
-    <hr>
-
-    <h2>Waqf Healthcare Fund</h2>
+    <h1>Make a Difference Through Waqf</h1>
 
     <p>
-        This project supports healthcare facilities
-        and medical equipment.
+        Discover meaningful waqf projects supporting
+        education, healthcare and community development.
+        Every contribution has the potential to create
+        lasting positive change.
     </p>
+</section>
 
-    <p>Funding Target: RM80,000</p>
-    <p id="healthcareCollected">Total Collected: RM35,000</p>
-    <p id="healthcareProgress">Funding Progress: 43.75%</p>
-    <progress id="healthcareBar" value="43.75" max="100"></progress>
+<section class="projects-container">
 
-    <hr>
+    <div class="projects-heading">
+        <span class="section-label">OUR WAQF PROJECTS</span>
+        <h2>Choose a Cause That Matters</h2>
+        <p>
+            Explore our initiatives and follow their
+            simulated funding progress.
+        </p>
+    </div>
 
-    <h2>Waqf Mosque Development</h2>
+    <div class="projects-grid">
+
+        <!-- EDUCATION PROJECT -->
+
+        <article class="project-card">
+
+            <div class="project-image education-image">
+                <span class="project-category">EDUCATION</span>
+                <span class="project-icon">📚</span>
+            </div>
+
+            <div class="project-content">
+
+                <h3>Waqf Education Fund</h3>
+
+                <p>
+                    Supporting educational facilities,
+                    learning resources and better
+                    opportunities for students.
+                </p>
+
+                <div class="funding-details">
+                    <span>Funding Target</span>
+                    <strong>RM50,000</strong>
+                </div>
+
+                <p id="educationCollected">
+                    Total Collected: RM20,000
+                </p>
+
+                <p id="educationProgress">
+                    Funding Progress: 40%
+                </p>
+
+                <progress
+                    id="educationBar"
+                    value="40"
+                    max="100">
+                </progress>
+
+                <a href="contribution.html" class="project-btn">
+                    Contribute Now →
+                </a>
+
+            </div>
+        </article>
+
+        <!-- HEALTHCARE PROJECT -->
+
+        <article class="project-card">
+
+            <div class="project-image healthcare-image">
+                <span class="project-category">HEALTHCARE</span>
+                <span class="project-icon">🏥</span>
+            </div>
+
+            <div class="project-content">
+
+                <h3>Waqf Healthcare Fund</h3>
+
+                <p>
+                    Helping improve healthcare facilities
+                    and access to essential medical
+                    equipment for communities.
+                </p>
+
+                <div class="funding-details">
+                    <span>Funding Target</span>
+                    <strong>RM80,000</strong>
+                </div>
+
+                <p id="healthcareCollected">
+                    Total Collected: RM35,000
+                </p>
+
+                <p id="healthcareProgress">
+                    Funding Progress: 43.75%
+                </p>
+
+                <progress
+                    id="healthcareBar"
+                    value="43.75"
+                    max="100">
+                </progress>
+
+                <a href="contribution.html" class="project-btn">
+                    Contribute Now →
+                </a>
+
+            </div>
+        </article>
+
+        <!-- MOSQUE PROJECT -->
+
+        <article class="project-card">
+
+            <div class="project-image mosque-image">
+                <span class="project-category">COMMUNITY</span>
+                <span class="project-icon">🕌</span>
+            </div>
+
+            <div class="project-content">
+
+                <h3>Waqf Mosque Development</h3>
+
+                <p>
+                    Supporting mosque development
+                    and community facilities for
+                    religious and social activities.
+                </p>
+
+                <div class="funding-details">
+                    <span>Funding Target</span>
+                    <strong>RM100,000</strong>
+                </div>
+
+                <p id="mosqueCollected">
+                    Total Collected: RM60,000
+                </p>
+
+                <p id="mosqueProgress">
+                    Funding Progress: 60%
+                </p>
+
+                <progress
+                    id="mosqueBar"
+                    value="60"
+                    max="100">
+                </progress>
+
+                <a href="contribution.html" class="project-btn">
+                    Contribute Now →
+                </a>
+
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="projects-cta">
+    <span class="section-label">GIVING WITH PURPOSE</span>
+
+    <h2>Your Contribution Makes a Difference</h2>
 
     <p>
-        This project supports mosque development
-        and community facilities.
+        Be part of a digital waqf experience
+        that supports sustainable community development.
     </p>
 
-    <p>Funding Target: RM100,000</p>
+    <a href="contribution.html" class="project-btn">
+        Start Contributing →
+    </a>
 
-<p id="mosqueCollected">Total Collected: RM60,000</p>
+    <p class="simulation-disclaimer">
+        Academic prototype. All contributions and funding
+        amounts are simulated.
+    </p>
+</section>
 
-<p id="mosqueProgress">Funding Progress: 60%</p>
+</main>
 
-<progress id="mosqueBar" value="60" max="100"></progress>
+<footer class="premium-footer">
+    <h3>✦ WaqfTrack</h3>
+    <p>Digital Waqf Contribution and Monitoring System</p>
+    <p>Developed as an academic FinTech prototype.</p>
+</footer>
    
    
     

@@ -11,47 +11,216 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="history-page">
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html">Waqf Projects</a>
-        <a href="contribution.html">Contribute</a>
-        <a href="history.html">Contribution History</a>
-        <a href="dashboard.html">Monitoring Dashboard</a>
+<header class="main-header">
+    <nav class="premium-nav">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">✦</span>
+            WaqfTrack
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="history.html">History</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <a href="contribution.html" class="nav-button">
+            Contribute Now
+        </a>
+
     </nav>
+</header>
 
-    <h1>Waqf Contribution History</h1>
+<main>
 
-    <p>
-        View your simulated waqf contributions
-        and track your contribution records.
-    </p>
+<section class="history-hero">
 
-    <h2>Contribution Records</h2>
+    <span class="section-label">
+        TRANSPARENT WAQF MONITORING
+    </span>
 
-    <p>
-        Enter the email address used during your contribution.
-    </p>
-
-    <input type="email"
-           id="searchEmail"
-           placeholder="Enter your email">
-
-    <br><br>
-
-    <button type="button" onclick="showHistory()">
-        View Contribution History
-    </button>
-
-    <br><br>
-
-    <div id="historyRecords"></div>
+    <h1>
+        Your Giving Journey.
+        <span>Beautifully Tracked.</span>
+    </h1>
 
     <p>
-        Note: All contributions are simulated.
-        No real financial transactions take place.
+        Explore your simulated waqf contribution
+        records through a simple and organised
+        digital monitoring experience.
     </p>
+
+</section>
+
+<section class="history-container">
+
+    <div class="history-intro">
+
+        <span class="section-label">
+            CONTRIBUTION RECORDS
+        </span>
+
+        <h2>Track Your Contributions</h2>
+
+        <p>
+            Enter the email address used during
+            your simulated contribution to view
+            your available contribution records.
+        </p>
+
+    </div>
+
+    <div class="history-search-card">
+
+        <div class="search-heading">
+
+            <div class="search-icon">✦</div>
+
+            <div>
+                <h3>Find Your Contribution History</h3>
+
+                <p>
+                    Search your recorded waqf contributions.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="history-search-form">
+
+            <label for="searchEmail">
+                Email Address
+            </label>
+
+            <div class="history-search-row">
+
+                <input
+                    type="email"
+                    id="searchEmail"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                >
+
+                <button
+                    type="button"
+                    class="history-search-btn"
+                    onclick="showHistory()">
+
+                    View History →
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="history-results">
+
+            <div class="results-heading">
+                <h3>Contribution Records</h3>
+
+                <span class="records-badge">
+                    SIMULATED DATA
+                </span>
+            </div>
+
+            <div id="historyRecords" aria-live="polite">
+
+                <p class="history-placeholder">
+                    Your contribution records will
+                    appear here after searching.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="history-info-section">
+
+    <div class="history-info-card">
+
+        <span class="history-info-icon">📋</span>
+
+        <h3>Organised Records</h3>
+
+        <p>
+            View available contribution information
+            in a clear and structured format.
+        </p>
+
+    </div>
+
+    <div class="history-info-card">
+
+        <span class="history-info-icon">💚</span>
+
+        <h3>Meaningful Giving</h3>
+
+        <p>
+            Review the waqf projects supported
+            through your simulated contributions.
+        </p>
+
+    </div>
+
+    <div class="history-info-card">
+
+        <span class="history-info-icon">📊</span>
+
+        <h3>Funding Transparency</h3>
+
+        <p>
+            Explore the monitoring dashboard
+            to understand simulated funding progress.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="history-cta">
+
+    <span class="section-label">
+        CONTINUE YOUR JOURNEY
+    </span>
+
+    <h2>Discover More Waqf Opportunities</h2>
+
+    <p>
+        Explore meaningful projects supporting
+        education, healthcare and community development.
+    </p>
+
+    <a href="projects.html" class="history-cta-btn">
+        Explore Waqf Projects →
+    </a>
+
+</section>
+
+</main>
+
+<footer class="premium-footer">
+
+    <h3>✦ WaqfTrack</h3>
+
+    <p>
+        Digital Waqf Contribution and Monitoring System
+    </p>
+
+    <p>
+        Academic prototype. No real financial
+        transactions take place.
+    </p>
+
+</footer>
 
 <script type="module">
 
